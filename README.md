@@ -1,70 +1,32 @@
-# Getting Started with Create React App
+# AMKA Finance — web companion MVP
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+AMKA is Asili Tech's cash-recording product for informal workers and small businesses. This responsive **demo** is a web companion to the separate WhatsApp-first project. It does not connect to WhatsApp, a bank, a lender, a database or an AI service.
 
-## Available Scripts
+## Run
+Requires Node.js 22.12+ (tested with Node 24).
+```sh
+npm ci
+npm run test
+npm run dev
+npm run build
+npm run preview
+```
+For a Vercel preview, use the Vite framework preset, the repository root, `npm run build`, and output directory `dist`. No environment variables are needed.
 
-In the project directory, you can run:
+## What's implemented
+- Dashboard with income, expenses and net recorded cash flow in ZAR; today, rolling seven days, calendar month and all-time filters (Johannesburg date).
+- Create, edit, delete, search and export records by type, category and income source.
+- Daily cash activity and category breakdowns; basic bookkeeping explanations.
+- Deterministic, limited text-to-entry parser with explicit review and save.
+- Local storage persistence and reset. CSV export uses the current ledger filters and mitigates spreadsheet formula injection.
 
-### `npm start`
+Use fictional entries only. Local storage is not encrypted, backed up or account-isolated; anyone with access to the browser might access it. The app starts with sample records and never sends entries to a server. Net recorded cash flow is not accounting profit, a bank balance, a verified financial report, or a credit score. The source selector uses sample source categories; it is not linked to real accounts.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Production readiness gates
+1. Restore or authorize the appropriate Asili Tech Supabase environment without changing unrelated projects or incurring charges. Create isolated AMKA schemas and implement user-scoped authorization and RLS; transactions must have owner IDs enforced by the server.
+2. Add authentication, consent, data retention/deletion, server-side validation and integer-cent arithmetic.
+3. Implement custom income sources, offline synchronization with conflict resolution and audit trails.
+4. Connect the existing WhatsApp service only after validating message signatures, account ownership, consent, unique/idempotent message IDs and secure processing. Do not infer sensitive financial information from messages without user confirmation.
+5. Pilot with consenting users; reconcile records and test recovery and accessibility before any real financial data is collected.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The previous marketing-only CRA implementation remains available in Git history. The web MVP uses React and Vite.
